@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TaskFlow is a small, responsive to-do app built with plain HTML, CSS and JavaScript for a Coursera peer-reviewed project."
+    />
+    <title>TaskFlow · A tiny task manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          TaskFlow
+        </a>
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="#tasks">Tasks</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Plain HTML · CSS · JavaScript</p>
+            <h1 id="hero-heading">Plan your day.<br />Finish it, too.</h1>
+            <p class="lede">
+              TaskFlow is a tiny task manager that keeps your to-do list in the
+              browser. Add a task, set its priority, and check it off when it is
+              done.
+            </p>
+            <a class="button button-primary" href="#tasks">Start planning</a>
+          </div>
+
+          <aside class="hero-card" aria-label="Preview of a task list">
+            <p class="hero-card-title">Today</p>
+            <ul class="hero-preview">
+              <li>
+                <span class="dot dot-high" aria-hidden="true"></span>
+                Review media queries
+              </li>
+              <li>
+                <span class="dot dot-medium" aria-hidden="true"></span>
+                Write unit tests
+              </li>
+              <li class="is-done">
+                <span class="dot dot-low" aria-hidden="true"></span>
+                Ship the landing page
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="tasks-section" id="tasks" aria-labelledby="tasks-heading">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="tasks-heading">Your tasks</h2>
+            <p id="task-summary" class="task-summary">No tasks yet.</p>
+          </div>
+
+          <form id="task-form" class="task-form" novalidate>
+            <div class="field">
+              <label for="task-title">Task</label>
+              <input
+                id="task-title"
+                name="title"
+                type="text"
+                maxlength="80"
+                placeholder="e.g. Review CSS media queries"
+                autocomplete="off"
+                aria-describedby="title-error"
+                required
+              />
+              <p id="title-error" class="field-error" role="alert"></p>
+            </div>
+
+            <div class="field field-compact">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <button class="button button-primary" type="submit">Add task</button>
+          </form>
+
+          <div class="toolbar">
+            <div class="filters" role="group" aria-label="Filter tasks">
+              <button
+                type="button"
+                class="filter is-active"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="filter"
+                data-filter="active"
+                aria-pressed="false"
+              >
+                Active
+              </button>
+              <button
+                type="button"
+                class="filter"
+                data-filter="completed"
+                aria-pressed="false"
+              >
+                Completed
+              </button>
+            </div>
+            <button type="button" id="clear-completed" class="button button-ghost">
+              Clear completed
+            </button>
+          </div>
+
+          <ul id="task-list" class="task-list"></ul>
+          <p id="empty-state" class="empty-state">
+            Nothing here yet. Add your first task above.
+          </p>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-heading">
+        <div class="container">
+          <h2 id="about-heading">How it works</h2>
+          <div class="about-grid">
+            <article class="about-card">
+              <h3>Built with the basics</h3>
+              <p>
+                Semantic HTML, a responsive CSS layout with flexbox and grid, and
+                vanilla JavaScript with no frameworks or build step.
+              </p>
+            </article>
+            <article class="about-card">
+              <h3>Saved locally</h3>
+              <p>
+                Your tasks are stored in <code>localStorage</code>, so they
+                survive a refresh. Nothing leaves your browser.
+              </p>
+            </article>
+            <article class="about-card">
+              <h3>Tested, not just clicked</h3>
+              <p>
+                The core logic is split into pure functions and covered by a
+                small Node test file you can run with <code>node tests.js</code>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          A Coursera peer-reviewed project for Introduction to Web Development.
+        </p>
+        <p>© <span id="year">2026</span> TaskFlow</p>
+      </div>
+    </footer>
+
+    <template id="task-template">
+      <li class="task-item">
+        <label class="task-main">
+          <input class="task-toggle" type="checkbox" />
+          <span class="task-title"></span>
+        </label>
+        <div class="task-meta">
+          <span class="task-priority"></span>
+          <time class="task-date"></time>
+        </div>
+        <button class="task-delete" type="button" aria-label="Delete task">×</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
